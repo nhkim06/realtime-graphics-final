@@ -14,6 +14,10 @@ import { GestureIcon } from './components/GestureIcon.jsx';
 const img = (name) => `${import.meta.env.BASE_URL}images/${name}.jpg`;
 const ease = [0.22, 1, 0.36, 1];
 
+const TITLE = 'The Media Singularity';
+const TITLE_LINES = ['The Media', 'Singularity'];
+const SUBTITLE = 'Media Visibility × Public Perception × Illusion of Choice';
+
 /* ───────────────────────── 공통 ───────────────────────── */
 
 function Reveal({ children, delay = 0, y = 24, className = '', as = 'div' }) {
@@ -97,7 +101,8 @@ function Nav() {
             href="#top"
             className="pointer-events-auto font-mono text-[11px] tracking-[0.3em]"
           >
-            흐름의 폭정 — VISITOR GUIDE
+            {TITLE.toUpperCase()}
+            <span className="hidden sm:inline"> — VISITOR GUIDE</span>
           </a>
           <nav className="pointer-events-auto hidden gap-8 font-mono text-[11px] md:flex">
             {links.map(([href, label]) => (
@@ -162,6 +167,11 @@ function Hero() {
       typeof window !== 'undefined' &&
       window.matchMedia('(max-width: 767px)').matches,
   );
+  const [isWide] = useState(
+    () =>
+      typeof window !== 'undefined' &&
+      window.matchMedia('(min-width: 1280px)').matches,
+  );
   const rotX = useTransform(scrollYProgress, [0, 1], [0, isMobile ? 14 : 38]);
   const scale = useTransform(
     scrollYProgress,
@@ -171,7 +181,6 @@ function Hero() {
   const radius = useTransform(scrollYProgress, [0, 0.4], [0, 4]);
   const textY = useTransform(scrollYProgress, [0, 1], [0, -120]);
   const fade = useTransform(scrollYProgress, [0, 0.6], [1, 0]);
-  const title = '흐름의 폭정'.split('');
 
   return (
     <section
@@ -192,7 +201,11 @@ function Hero() {
           animate={{ opacity: 1 }}
           transition={{ duration: 2.4 }}
         >
-          <MediaSphere interactive centerX={isMobile ? 0.5 : 0.66} />
+          <MediaSphere
+            interactive
+            centerX={isMobile ? 0.5 : isWide ? 0.7 : 0.76}
+            scale={isMobile || isWide ? 1 : 0.82}
+          />
           <div className="pointer-events-none absolute inset-0 bg-gradient-to-r from-ink via-ink/50 to-transparent" />
         </motion.div>
 
@@ -229,9 +242,9 @@ function Hero() {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ delay: 2.2, duration: 1.2 }}
-            className="absolute right-9 top-1/2 hidden -translate-y-1/2 font-mono text-[10px] tracking-[0.15em] text-paper/35 [writing-mode:vertical-rl] lg:block"
+            className="absolute right-9 top-1/2 hidden -translate-y-1/2 whitespace-nowrap font-mono text-[10px] tracking-[0.15em] text-paper/35 [writing-mode:vertical-rl] xl:block"
           >
-            미디어의 가시성 · 인식 · 선택이라는 환상
+            {SUBTITLE}
           </motion.p>
         </motion.div>
 
@@ -246,31 +259,49 @@ function Hero() {
 
           <div>
             <motion.p
-              initial={{ opacity: 0, letterSpacing: '0.1em' }}
-              animate={{ opacity: 1, letterSpacing: '0.6em' }}
+              initial={{ opacity: 0, letterSpacing: '0.05em' }}
+              animate={{ opacity: 1, letterSpacing: '0.2em' }}
               transition={{ delay: 0.5, duration: 1.8, ease }}
-              className="font-mono text-xs text-red-bright md:text-sm"
+              className="font-mono text-[10px] uppercase leading-relaxed text-red-bright md:text-[10px] xl:text-[11px]"
             >
-              TYRANNY OF FLOW
+              {/* 줄바꿈이 구절 단위로만 일어나도록 (× 는 다음 구절에 붙임) */}
+              {SUBTITLE.split(' × ').map((part, i) => (
+                <span key={part} className="inline-block whitespace-nowrap">
+                  {i > 0 && <>×&nbsp;</>}
+                  {part}
+                  {i < 2 && <>&nbsp;</>}
+                </span>
+              ))}
             </motion.p>
-            <h1 className="mt-4 flex items-end font-serif text-[17vw] font-normal leading-[0.95] tracking-[-0.03em] md:text-[10rem]">
-              {title.map((ch, i) => (
-                <span
-                  key={i}
-                  className="inline-block overflow-hidden pb-[0.08em]"
-                >
-                  <motion.span
-                    initial={{ y: '110%', rotateX: -60 }}
-                    animate={{ y: '0%', rotateX: 0 }}
-                    transition={{ delay: 0.7 + i * 0.08, duration: 1.3, ease }}
-                    style={{
-                      transformOrigin: '50% 100%',
-                      display: 'inline-block',
-                    }}
-                    className={ch === ' ' ? 'w-[0.28em]' : ''}
-                  >
-                    {ch}
-                  </motion.span>
+            <h1 className="mt-5 font-serif text-[13vw] font-normal leading-[0.98] tracking-[-0.03em] md:text-[5rem] lg:text-[5.5rem] xl:text-[7rem]">
+              {TITLE_LINES.map((line, li) => (
+                <span key={li} className="flex items-end">
+                  {line.split('').map((ch, ci) => {
+                    const i = TITLE_LINES.slice(0, li).join('').length + ci;
+                    return (
+                      <span
+                        key={ci}
+                        className="inline-block overflow-hidden pb-[0.08em]"
+                      >
+                        <motion.span
+                          initial={{ y: '110%', rotateX: -60 }}
+                          animate={{ y: '0%', rotateX: 0 }}
+                          transition={{
+                            delay: 0.7 + i * 0.05,
+                            duration: 1.3,
+                            ease,
+                          }}
+                          style={{
+                            transformOrigin: '50% 100%',
+                            display: 'inline-block',
+                          }}
+                          className={ch === ' ' ? 'w-[0.28em]' : ''}
+                        >
+                          {ch}
+                        </motion.span>
+                      </span>
+                    );
+                  })}
                 </span>
               ))}
             </h1>
@@ -287,10 +318,14 @@ function Hero() {
               initial={{ opacity: 0, y: 16 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 1.8, duration: 1, ease }}
-              className="mt-6 max-w-2xl font-serif text-lg leading-relaxed text-paper/80 md:text-2xl"
+              className="mt-6 max-w-2xl font-serif text-[17px] leading-relaxed text-paper/80 md:text-xl lg:max-w-none"
             >
-              미디어가 무엇을 보이게 하고, 무엇을 키우고, 무엇을 가릴지 정한다면
-              우리는 어디까지 스스로 현실을 이해할 수 있을까?
+              <span className="lg:whitespace-nowrap">
+                미디어가 무엇을 보이게 하고, 무엇을 키우고, 무엇을 가릴지
+                정한다면
+              </span>
+              <br />
+              우리가 아는 현실은 진짜일까?
             </motion.p>
           </div>
 
@@ -303,7 +338,7 @@ function Hero() {
             {/* 작품 캡션 (wall label) */}
             <dl className="grid max-w-md grid-cols-[auto_1fr] gap-x-5 gap-y-1 text-[12px] text-paper/55">
               <dt className="font-mono text-paper/35">작품</dt>
-              <dd>흐름의 폭정 Tyranny of Flow, 2026</dd>
+              <dd>{TITLE}, 2026</dd>
               <dt className="font-mono text-paper/35">형식</dt>
               <dd>실시간 인터랙티브 영상, 손 추적</dd>
               <dt className="font-mono text-paper/35">도구</dt>
@@ -312,11 +347,6 @@ function Hero() {
               <dd>D조 — 김화랑, 김나현, 최현아, YuXuanMing, ZhangLanDan</dd>
             </dl>
             <div className="hidden shrink-0 flex-col items-end gap-5 md:flex">
-              <p className="text-right font-mono text-[10px] leading-relaxed tracking-[0.15em] text-paper/40">
-                마우스를 움직여 둘러보고,
-                <br />
-                꾹 누르면 창 하나가 나옵니다
-              </p>
               <a
                 href="#before"
                 className="group hidden shrink-0 items-center gap-3 rounded-full border border-paper/25 px-5 py-3 text-sm text-paper/90 backdrop-blur transition-colors hover:border-red-bright hover:bg-red-bright/10 md:flex"
@@ -691,7 +721,7 @@ function Stage({ active }) {
         >
           <img
             src={img('sphere')}
-            alt="흐름의 폭정 — 실제 작품 화면"
+            alt={`${TITLE} — 실제 작품 화면`}
             className="aspect-[16/10] w-full object-cover shadow-[0_25px_40px_-15px_rgba(0,0,0,0.5)] ring-1 ring-black/40"
           />
           <figcaption className="mt-2 font-mono text-[9px] text-ink/45">
@@ -1151,9 +1181,9 @@ function Closing() {
       <footer className="relative border-t border-paper/10">
         <div className="mx-auto flex max-w-7xl flex-col gap-4 px-6 py-8 text-[12px] text-paper/45 md:flex-row md:items-center md:justify-between md:px-12">
           <p>
-            <span className="font-serif text-base text-paper">흐름의 폭정</span>
-            <span className="ml-3 font-mono tracking-[0.3em] text-red-bright">
-              TYRANNY OF FLOW
+            <span className="font-serif text-base text-paper">{TITLE}</span>
+            <span className="mt-1 block font-mono text-[10px] uppercase tracking-[0.2em] text-red-bright md:ml-3 md:mt-0 md:inline">
+              {SUBTITLE}
             </span>
           </p>
           <p>

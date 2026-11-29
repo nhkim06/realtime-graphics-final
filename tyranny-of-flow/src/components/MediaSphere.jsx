@@ -106,6 +106,7 @@ export default function MediaSphere({
   interactive = false,
   density = 1,
   centerX = 0.5,
+  scale = 1,
   className = '',
 }) {
   const canvasRef = useRef(null);
@@ -264,7 +265,7 @@ export default function MediaSphere({
       const cp = Math.cos(pitch);
       const sp = Math.sin(pitch);
       const camDist = 3.4;
-      const fov = Math.min(W, H) * 1.2 * cur.zoom;
+      const fov = Math.min(W, H) * 1.2 * cur.zoom * scale;
       const cx0 = W * centerX;
       const cy0 = H * 0.5;
 
@@ -395,7 +396,7 @@ export default function MediaSphere({
         window.removeEventListener('pointercancel', onUp);
       }
     };
-  }, [interactive, density, centerX]);
+  }, [interactive, density, centerX, scale]);
 
   return (
     <canvas
