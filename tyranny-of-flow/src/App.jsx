@@ -8,10 +8,10 @@ import {
   useMotionValue,
   AnimatePresence,
 } from 'motion/react';
-import FlowCanvas from './components/FlowCanvas.jsx';
+import MediaSphere from './components/MediaSphere.jsx';
 import { GestureIcon } from './components/GestureIcon.jsx';
 
-const img = (name) => `${import.meta.env.BASE_URL}images/${name}.webp`;
+const img = (name) => `${import.meta.env.BASE_URL}images/${name}.jpg`;
 const ease = [0.22, 1, 0.36, 1];
 
 /* ───────────────────────── 공통 ───────────────────────── */
@@ -192,7 +192,7 @@ function Hero() {
           animate={{ opacity: 1 }}
           transition={{ duration: 2.4 }}
         >
-          <FlowCanvas interactive density={1.1} />
+          <MediaSphere interactive centerX={isMobile ? 0.5 : 0.66} />
           <div className="pointer-events-none absolute inset-0 bg-gradient-to-r from-ink via-ink/50 to-transparent" />
         </motion.div>
 
@@ -231,7 +231,7 @@ function Hero() {
             transition={{ delay: 2.2, duration: 1.2 }}
             className="absolute right-9 top-1/2 hidden -translate-y-1/2 font-mono text-[10px] tracking-[0.15em] text-paper/35 [writing-mode:vertical-rl] lg:block"
           >
-            미디어의 영향력 · 여론 프레이밍 · 인식의 자율성
+            미디어의 가시성 · 인식 · 선택이라는 환상
           </motion.p>
         </motion.div>
 
@@ -289,7 +289,8 @@ function Hero() {
               transition={{ delay: 1.8, duration: 1, ease }}
               className="mt-6 max-w-2xl font-serif text-lg leading-relaxed text-paper/80 md:text-2xl"
             >
-              우리는 얼마나 주체적으로 정보를 받아들이고 있나요?
+              미디어가 무엇을 보이게 하고, 무엇을 키우고, 무엇을 가릴지 정한다면
+              우리는 어디까지 스스로 현실을 이해할 수 있을까?
             </motion.p>
           </div>
 
@@ -303,14 +304,19 @@ function Hero() {
             <dl className="grid max-w-md grid-cols-[auto_1fr] gap-x-5 gap-y-1 text-[12px] text-paper/55">
               <dt className="font-mono text-paper/35">작품</dt>
               <dd>흐름의 폭정 Tyranny of Flow, 2026</dd>
-              <dt className="font-mono text-paper/35">매체</dt>
-              <dd>실시간 생성 영상, 3D 입자, 신체 추적</dd>
+              <dt className="font-mono text-paper/35">형식</dt>
+              <dd>실시간 인터랙티브 영상, 손 추적</dd>
               <dt className="font-mono text-paper/35">도구</dt>
               <dd>TouchDesigner × MediaPipe</dd>
               <dt className="font-mono text-paper/35">작가</dt>
               <dd>D조 — 김화랑, 김나현, 최현아, YuXuanMing, ZhangLanDan</dd>
             </dl>
             <div className="hidden shrink-0 flex-col items-end gap-5 md:flex">
+              <p className="text-right font-mono text-[10px] leading-relaxed tracking-[0.15em] text-paper/40">
+                마우스를 움직여 둘러보고,
+                <br />
+                꾹 누르면 창 하나가 나옵니다
+              </p>
               <a
                 href="#before"
                 className="group hidden shrink-0 items-center gap-3 rounded-full border border-paper/25 px-5 py-3 text-sm text-paper/90 backdrop-blur transition-colors hover:border-red-bright hover:bg-red-bright/10 md:flex"
@@ -329,13 +335,9 @@ function Hero() {
 /* ───────────────────────── 작품 소개 + 3D 레이어 ───────────────────────── */
 
 const LAYERS = [
-  {
-    tag: 'FRAME',
-    text: '“AI가 디자이너를 대체한다?”',
-    who: '엔터테인먼트 매체',
-  },
-  { tag: 'FRAME', text: '“지금 꼭 써봐야 할 신기능”', who: '마케팅 계정' },
-  { tag: 'FRAME', text: '“업무 효율의 새로운 기준”', who: '공식 매체' },
+  { tag: 'NEWS', text: '먼저 보여 준 장면', who: '뉴스' },
+  { tag: 'SNS', text: '자주 보여 준 장면', who: '피드' },
+  { tag: 'MAGAZINE', text: '크게 키운 장면', who: '잡지 표지' },
 ];
 
 function LayerStack() {
@@ -369,11 +371,11 @@ function LayerStack() {
         {/* 가장 아래: 사실 */}
         <div className="absolute inset-0 flex flex-col justify-between bg-paper p-6 shadow-[0_40px_60px_-20px_rgba(0,0,0,0.35)] ring-1 ring-ink/10">
           <p className="font-mono text-[10px] tracking-[0.2em] text-red">
-            FACT · 2026.11.10
+            REALITY · 오늘
           </p>
           <p className="font-serif text-lg leading-snug text-ink md:text-xl">
-            Adobe, 창작 도구의 로컬 MCP 통합 기능{' '}
-            <span className="bg-fact px-1">프리뷰</span> 발표
+            편집되기 전, 오늘 일어난{' '}
+            <span className="bg-fact px-1">모든 일</span>
           </p>
         </div>
         {LAYERS.map((l, i) => (
@@ -413,29 +415,29 @@ function About() {
             delay={0.05}
             className="mt-6 font-serif text-4xl font-normal leading-[1.12] md:text-6xl"
           >
-            수많은 목소리에
+            보이는 것이
             <br />
-            가려진{' '}
             <span className="bg-[linear-gradient(transparent_62%,var(--color-fact)_62%,var(--color-fact)_88%,transparent_88%)]">
-              사실
+              현실
             </span>
+            이 될 때
           </Reveal>
           <Reveal
             delay={0.1}
             className="mt-10 max-w-lg space-y-5 text-[15px] leading-[1.9] text-ink/70 md:text-base"
           >
             <p>
-              하나의 사건도 매체마다 다른 이야기로 전해집니다. 2026년 11월,
-              Adobe가 창작 도구에 AI 에이전트를 연결하는 기능을 발표하자
-              누군가는 <em className="not-italic text-ink">효율</em>을, 누군가는{' '}
-              <em className="not-italic text-ink">새로운 기능</em>을, 누군가는{' '}
-              <em className="not-italic text-ink">일자리</em>를 이야기했습니다.
+              뉴스·SNS·잡지는 매일 현실을 골라 편집해 보여 줍니다. 미디어의 힘은
+              무엇을 <em className="not-italic text-ink">먼저</em>,{' '}
+              <em className="not-italic text-ink">자주</em> 보여 주고 무엇을{' '}
+              <em className="not-italic text-ink">시야에서 지우는지</em>에서
+              나옵니다.
             </p>
             <p>
-              이 작품은 그 이야기들이 붉은 실을 타고 끝없이 복제되며 사실을 덮어
-              가는 모습을 보여줍니다. 그리고 묻습니다.{' '}
+              이 작품은 미디어 이미지 창이 모인 거대한 구체입니다. 당신은 손을
+              움직여 구체를 둘러보고, 주먹을 쥐어 창 하나를 꺼낼 수 있습니다.{' '}
               <span className="text-ink">
-                우리는 얼마나 스스로 판단하고 있을까요?
+                단, 어떤 창이 나올지는 시스템이 정합니다.
               </span>
             </p>
           </Reveal>
@@ -452,17 +454,17 @@ const TIPS = [
   {
     icon: 'stand',
     title: '화면 정면에 서세요',
-    body: '스크린 앞, 카메라가 당신을 볼 수 있는 자리에 섭니다. 한 번에 한 사람씩 체험해 주세요.',
+    body: '웹캠이 당신을 볼 수 있는 자리에 섭니다. 화면 오른쪽 아래에 흑백으로 내 모습이 비치면 준비된 것입니다. 한 번에 한 사람씩 체험해 주세요.',
   },
   {
-    icon: 'camera',
-    title: '카메라가 당신을 읽습니다',
-    body: '화면 앞 웹캠이 당신의 위치, 고개의 방향, 손의 모양을 실시간으로 인식합니다.',
+    icon: 'hand',
+    title: '한 손만 사용하세요',
+    body: '카메라는 한 손의 위치와 주먹을 쥐었는지만 읽습니다. 한 손을 카메라 쪽으로 들어 올려 주세요.',
   },
   {
     icon: 'slow',
     title: '천천히 움직이세요',
-    body: '동작을 크고 천천히 할수록 흐름이 더 정확하게 반응합니다. 동작마다 잠시 머물러 보세요.',
+    body: '손을 크고 천천히 움직일수록 구체가 부드럽게 따라옵니다. 손이 화면 밖으로 나가면 구체는 가운데로 돌아옵니다.',
   },
 ];
 
@@ -515,101 +517,111 @@ function Before() {
 
 const STEPS = [
   {
-    key: 'approach',
+    key: 'face',
     no: '01',
-    verb: '다가가 보세요',
-    how: '화면을 향해 천천히 걸어 들어오세요.',
-    see: '느리던 카드와 붉은 실이 점점 빨라지며 당신을 둘러쌉니다.',
-    think: '미디어에 다가가는 순간, 우리는 이미 수많은 정보에 둘러싸입니다.',
-    image: 'step1',
+    verb: '마주하기',
+    how: '카메라 앞, 화면 정면에 서세요.',
+    see: '검은 공간에서 미디어 창이 모인 구체가 스스로 천천히 돕니다. 화면 오른쪽 아래에 흑백으로 내 모습이 비칩니다.',
+    voice: '이게 뭐지?',
+    think: '시스템은 관객이 없어도 돌아갑니다.',
   },
   {
-    key: 'turn',
+    key: 'raise',
     no: '02',
-    verb: '고개를 돌려 보세요',
-    how: '고개를 왼쪽, 오른쪽으로 천천히 돌려 보세요.',
-    see: '시점이 당신의 시선을 따라가다 빠른 흐름에 끌려갑니다. 다른 카드들은 시야 밖으로 밀려납니다.',
-    think: '하나의 관점을 좇는 동안, 당신은 무엇을 놓치고 있나요?',
-    image: 'step2',
+    verb: '손 올리기',
+    how: '한 손을 카메라를 향해 들어 올려 보세요.',
+    see: '손이 잡히는 순간, 구체가 당신의 손을 따라 움직이기 시작합니다.',
+    voice: '내가 움직이고 있어!',
+    think: '흐름이 손을 따라오는 순간, 주도권을 쥔 것처럼 느껴집니다.',
   },
   {
-    key: 'palm',
+    key: 'explore',
     no: '03',
-    verb: '손바닥을 펴 보세요',
-    how: '한 손을 들어 카메라를 향해 손바닥을 활짝 펴고, 잠시 그대로 멈춰 있으세요.',
-    see: '흐름이 느려지고 화면이 고요해지며, 카드 더미 아래 가려져 있던 사실이 드러납니다.',
-    think: '멈춰야 비로소 비교하고, 의심하고, 판단할 수 있습니다.',
-    image: 'step3',
+    verb: '탐색하기',
+    how: '손을 좌우로 움직여 구체를 돌리고, 위아래로 움직여 기울여 보세요.',
+    see: '구체가 옆으로 돌며 다른 창들이 앞으로 나오고, 보는 각도가 달라집니다.',
+    voice: '저걸 보고 싶은데',
+    think: '둘러볼 방향과 시점은 당신이 고를 수 있습니다.',
   },
   {
-    key: 'down',
+    key: 'grab',
     no: '04',
-    verb: '손을 내려 보세요',
-    how: '펼쳤던 손을 천천히 내려 보세요.',
-    see: '급류가 다시 살아나고, 붉은 실과 카드가 사실을 다시 덮어 버립니다.',
-    think:
-      '우리는 흐름을 잠시 멈출 수 있지만, 흐름의 규칙까지 바꿀 수는 없습니다.',
-    image: 'step4',
+    verb: '잡기',
+    how: '보고 싶은 창을 향해 주먹을 쥐어 보세요.',
+    see: '창 하나가 튀어나와 커지고 흔들립니다. 세게 쥘수록 더 커지고 더 흔들립니다. 하지만 그 창은 15장 중 무작위로 뽑힌 것입니다.',
+    voice: '내가 고른 게 아닌데?',
+    think: '꺼내 볼 권한은 있지만, 무엇이 나올지는 시스템이 정합니다.',
+  },
+  {
+    key: 'release',
+    no: '05',
+    verb: '다시 놓기',
+    how: '쥐었던 주먹을 천천히 펴 보세요.',
+    see: '창이 작아지며 무리 속으로 돌아가고, 구체는 다시 돌기 시작합니다.',
+    voice: '움직일 순 있어도, 고를 순 없네',
+    think: '그리고 당신은 다시 흐름 속으로 돌아갑니다.',
   },
 ];
 
 // 단계별 3D 스크린 자세
 const POSE = {
   idle: { rotateY: -18, rotateX: 8, scale: 0.94 },
-  approach: { rotateY: -6, rotateX: 3, scale: 1.04 },
-  turn: { rotateY: -28, rotateX: 5, scale: 0.98 },
-  palm: { rotateY: 0, rotateX: 0, scale: 1 },
-  down: { rotateY: -12, rotateX: 14, scale: 1.02 },
+  face: { rotateY: -8, rotateX: 4, scale: 1 },
+  raise: { rotateY: -14, rotateX: 6, scale: 1.02 },
+  explore: { rotateY: -26, rotateX: 5, scale: 0.98 },
+  grab: { rotateY: 0, rotateX: 0, scale: 1.04 },
+  release: { rotateY: -12, rotateX: 10, scale: 1 },
 };
 
-function FactWindow({ show }) {
+// 관객 화면(오른쪽 아래 흑백 미리보기) 속 손 위치
+const HAND_POS = {
+  raise: { x: 0, y: 0, opacity: 1 },
+  explore: { x: [-10, 10], y: [3, -3], opacity: 1 },
+  grab: { x: 0, y: -2, opacity: 1 },
+  release: { x: 0, y: 6, opacity: 0.7 },
+};
+
+/** 화면 오른쪽 아래, 흑백으로 비치는 관객의 모습 (메인 화면의 20%) */
+function MirrorPreview({ active }) {
+  const show = active !== 'idle';
+  const hand = HAND_POS[active];
   return (
     <AnimatePresence>
       {show && (
         <motion.div
-          key="fact"
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          exit={{ opacity: 0, transition: { duration: 0.4 } }}
-          transition={{ duration: 0.8, delay: 0.4 }}
-          className="absolute inset-0 z-10 flex items-center justify-center gap-3 p-4 md:gap-4"
+          initial={{ opacity: 0, scale: 0.9 }}
+          animate={{ opacity: 1, scale: 1 }}
+          exit={{ opacity: 0 }}
+          transition={{ duration: 0.6, ease }}
+          className="absolute bottom-3 right-3 z-10 aspect-[16/9] w-[20%] overflow-hidden bg-[#2b2b2b] ring-1 ring-paper/25"
         >
-          <motion.p
-            initial={{ x: -16, opacity: 0 }}
-            animate={{ x: 0, opacity: 0.7 }}
-            transition={{ delay: 0.9, duration: 0.8, ease }}
-            className="hidden max-w-[120px] border border-paper/20 p-3 font-serif text-xs text-paper/80 sm:block"
-          >
-            <span className="mb-1 block font-mono text-[9px] text-red-bright">
-              FRAME A
-            </span>
-            “창작자의 해방”
-          </motion.p>
-          <motion.div
-            initial={{ scale: 0.9, opacity: 0 }}
-            animate={{ scale: 1, opacity: 1 }}
-            transition={{ delay: 0.6, duration: 0.8, ease }}
-            className="max-w-[260px] bg-paper p-4 text-ink shadow-[0_0_80px_rgba(244,223,78,0.25)]"
-          >
-            <p className="font-mono text-[9px] tracking-widest text-red">
-              FACT · 2026.11.10
-            </p>
-            <p className="mt-2 font-serif text-sm leading-snug md:text-base">
-              Adobe, 외부 AI 에이전트가 창작 도구 작업에 참여하는 로컬 MCP 통합
-              기능 <span className="bg-fact px-1">프리뷰</span> 발표
-            </p>
-          </motion.div>
-          <motion.p
-            initial={{ x: 16, opacity: 0 }}
-            animate={{ x: 0, opacity: 0.7 }}
-            transition={{ delay: 1, duration: 0.8, ease }}
-            className="hidden max-w-[120px] border border-paper/20 p-3 font-serif text-xs text-paper/80 sm:block"
-          >
-            <span className="mb-1 block font-mono text-[9px] text-red-bright">
-              FRAME B
-            </span>
-            “일자리의 위기”
-          </motion.p>
+          <svg viewBox="0 0 64 36" className="h-full w-full">
+            <circle cx="32" cy="15" r="5.5" fill="#9a9a9a" />
+            <path d="M18 36c1-9 7-13 14-13s13 4 14 13z" fill="#7c7c7c" />
+            {hand && (
+              <motion.g
+                initial={{ opacity: 0, y: 10 }}
+                animate={hand}
+                transition={{
+                  duration: 1.4,
+                  repeat: active === 'explore' ? Infinity : 0,
+                  repeatType: 'mirror',
+                  ease: 'easeInOut',
+                }}
+              >
+                <circle
+                  cx="47"
+                  cy="13"
+                  r={active === 'grab' ? 3 : 3.8}
+                  fill="#c4c4c4"
+                />
+                <path d="M46 16l-2 9" stroke="#8a8a8a" strokeWidth="2.4" />
+              </motion.g>
+            )}
+          </svg>
+          <span className="absolute left-1 top-0.5 font-mono text-[6px] text-paper/60 md:text-[7px]">
+            YOU
+          </span>
         </motion.div>
       )}
     </AnimatePresence>
@@ -631,8 +643,8 @@ function Stage({ active }) {
       >
         {/* 스크린 */}
         <div className="absolute inset-0 overflow-hidden bg-ink shadow-[0_70px_100px_-40px_rgba(0,0,0,0.55)] ring-1 ring-black">
-          <FlowCanvas mode={active} density={0.9} />
-          <FactWindow show={active === 'palm'} />
+          <MediaSphere mode={active} density={0.8} />
+          <MirrorPreview active={active} />
           <div className="absolute left-4 top-4 z-20 flex items-center gap-2 font-mono text-[10px] text-paper/70">
             <span className="h-1.5 w-1.5 animate-blink rounded-full bg-red-bright" />
             {step ? `LIVE · ${step.no}` : 'STANDBY'}
@@ -669,29 +681,23 @@ function Stage({ active }) {
           )}
         </AnimatePresence>
 
-        {/* 뒤쪽에 떠 있는 실제 테스트 화면 */}
-        <AnimatePresence mode="wait">
-          {step && (
-            <motion.figure
-              key={step.image}
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              exit={{ opacity: 0 }}
-              transition={{ duration: 0.6 }}
-              style={{ translateZ: 50 }}
-              className="absolute -right-10 -top-10 z-20 hidden w-[36%] lg:block"
-            >
-              <img
-                src={img(step.image)}
-                alt={`${step.verb} — 실제 테스트 화면`}
-                className="w-full shadow-[0_25px_40px_-15px_rgba(0,0,0,0.5)] ring-1 ring-black/40"
-              />
-              <figcaption className="mt-2 font-mono text-[9px] text-ink/45">
-                실제 테스트 화면
-              </figcaption>
-            </motion.figure>
-          )}
-        </AnimatePresence>
+        {/* 뒤쪽에 떠 있는 실제 작품 화면 */}
+        <motion.figure
+          initial={{ opacity: 0 }}
+          animate={{ opacity: step ? 1 : 0 }}
+          transition={{ duration: 0.6 }}
+          style={{ translateZ: 50 }}
+          className="absolute -right-10 -top-10 z-20 hidden w-[36%] lg:block"
+        >
+          <img
+            src={img('sphere')}
+            alt="흐름의 폭정 — 실제 작품 화면"
+            className="aspect-[16/10] w-full object-cover shadow-[0_25px_40px_-15px_rgba(0,0,0,0.5)] ring-1 ring-black/40"
+          />
+          <figcaption className="mt-2 font-mono text-[9px] text-ink/45">
+            실제 작품 화면
+          </figcaption>
+        </motion.figure>
       </motion.div>
 
       {/* 바닥 그림자 */}
@@ -775,17 +781,22 @@ function StepBlock({ step, onActive }) {
           >
             ”
           </span>
-          <motion.p
+          <motion.div
             animate={
               inView
                 ? { opacity: 1, filter: 'blur(0px)' }
                 : { opacity: 0.4, filter: 'blur(3px)' }
             }
             transition={{ duration: 1, delay: 0.3, ease }}
-            className="relative font-serif text-[15px] leading-[1.55] md:text-[1.7rem]"
+            className="relative"
           >
-            {step.think}
-          </motion.p>
+            <p className="font-serif text-[15px] leading-[1.55] md:text-[1.7rem]">
+              “{step.voice}”
+            </p>
+            <p className="mt-1.5 text-[12px] leading-relaxed text-red md:mt-4 md:text-[15px]">
+              {step.think}
+            </p>
+          </motion.div>
         </motion.div>
       </motion.div>
     </div>
@@ -960,14 +971,14 @@ function Guide() {
             delay={0.05}
             className="mt-6 font-serif text-3xl font-normal md:text-5xl"
           >
-            네 가지 동작을 순서대로 시도해 보세요
+            다섯 단계로 체험해 보세요
           </Reveal>
           <Reveal
             delay={0.1}
             className="mt-5 max-w-xl text-[15px] leading-relaxed text-ink/60"
           >
-            흐름 속으로 들어가고, 뒤쫓고, 멈추고, 다시 놓아 보세요. 각 동작은
-            우리가 정보를 대하는 방식에 대한 작은 질문입니다.
+            마주하고, 손을 올리고, 둘러보고, 잡고, 다시 놓아 보세요. 손으로
+            고를 수 있는 것과 고를 수 없는 것이 하나씩 드러납니다.
           </Reveal>
         </div>
       </div>
@@ -1024,24 +1035,24 @@ function Guide() {
 
 const ELEMENTS = [
   {
-    name: '뉴스 이미지 카드',
-    body: '한 사건을 다룬 여러 기사와 관점',
-    image: 'cards',
+    name: '이미지 창',
+    body: '미디어가 골라 편집한 현실의 한 조각',
+    image: 'points',
   },
   {
-    name: '붉은 실',
-    body: '정보를 실어 나르고 증폭하는 매체, 그리고 확산 경로',
-    image: 'thread',
+    name: '흰 선',
+    body: '매체끼리 서로 인용하고 퍼뜨리는 정보의 흐름',
+    image: 'lines',
   },
   {
-    name: '실에 끌려가는 카드',
-    body: '같은 사건이 매체마다 다른 방향으로 흘러가는 모습',
-    image: 'cluster',
+    name: '확대된 창',
+    body: '더 자주 노출되어 관심의 중심이 된 이야기',
+    image: 'closeup',
   },
   {
-    name: '겹겹이 쌓이는 이미지',
-    body: '반복될수록 오히려 사실이 보이지 않게 되는 상태',
-    image: 'layered',
+    name: '모여드는 구체',
+    body: '정보와 관심이 한곳으로 쏠리는 ‘미디어 특이점’',
+    image: 'sphere',
   },
 ];
 
@@ -1072,7 +1083,7 @@ function ReadTheScreen() {
                 <div className="relative aspect-[4/5] md:aspect-[16/10] lg:aspect-[4/5] overflow-hidden bg-ink-2 shadow-[0_40px_60px_-30px_rgba(0,0,0,0.9)] ring-1 ring-paper/10">
                   <img
                     src={img(el.image)}
-                    alt={`${el.name} — 프로토타입 화면`}
+                    alt={`${el.name} — 작품 화면`}
                     loading="lazy"
                     className="h-full w-full scale-110 object-cover"
                   />
@@ -1112,7 +1123,7 @@ function Closing() {
   return (
     <section ref={ref} className="relative overflow-hidden bg-ink text-paper">
       <div className="pointer-events-none absolute inset-0 opacity-30">
-        <FlowCanvas mode="palm" density={0.6} />
+        <MediaSphere mode="idle" density={0.6} />
       </div>
       <div className="relative mx-auto flex max-w-7xl flex-col justify-center px-6 pb-24 pt-28 md:min-h-screen md:px-12 md:py-32">
         <Eyebrow className="text-red-bright">After the experience</Eyebrow>
@@ -1120,20 +1131,20 @@ function Closing() {
           style={{ filter }}
           className="mt-8 font-serif text-4xl font-normal leading-[1.3] md:text-7xl"
         >
-          당신은 무엇을 보았고,
+          우리는 정보를 잡을 수 있지만,
           <br />
-          무엇을 <span className="text-fact">놓쳤나요?</span>
+          <span className="text-fact">어떤 정보를 잡을지까지</span> 정할 수는
+          없다.
         </motion.h2>
         <Reveal
           delay={0.1}
           className="mt-12 max-w-xl space-y-4 text-[15px] leading-[1.9] text-paper/60 md:text-base"
         >
           <p>
-            ‘폭정’은 특정 언론이나 기업을 향한 비난이 아니라, 끊임없이 주목과
-            반응을 요구하는 정보 환경에 대한 은유입니다. 더 많이 본다고 더 많이
-            이해하는 것은 아니며, 목소리가 크다고 더 믿을 만한 것도 아닙니다.
+            이 작품도 우리가 설계한 하나의 미디어입니다. 이미지를 고르고, 무엇을
+            보여 줄지 규칙을 정한 것도 우리였습니다.
           </p>
-          <p>전시장을 나선 뒤에도, 흐름 속에서 잠시 손을 펴 보세요.</p>
+          <p>전시장을 나선 뒤에도, 지금 손에 쥔 정보는 누가 골랐는지 물어 보세요.</p>
         </Reveal>
       </div>
 
