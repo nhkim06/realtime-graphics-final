@@ -1007,8 +1007,8 @@ function Guide() {
             delay={0.1}
             className="mt-5 max-w-xl text-[15px] leading-relaxed text-ink/60"
           >
-            마주하고, 손을 올리고, 둘러보고, 잡고, 다시 놓아 보세요. 손으로
-            고를 수 있는 것과 고를 수 없는 것이 하나씩 드러납니다.
+            마주하고, 손을 올리고, 둘러보고, 잡고, 다시 놓아 보세요. 손으로 고를
+            수 있는 것과 고를 수 없는 것이 하나씩 드러납니다.
           </Reveal>
         </div>
       </div>
@@ -1077,7 +1077,7 @@ const ELEMENTS = [
   {
     name: '확대된 창',
     body: '더 자주 노출되어 관심의 중심이 된 이야기',
-    image: 'closeup',
+    image: 'enlarged',
   },
   {
     name: '모여드는 구체',
@@ -1088,7 +1088,7 @@ const ELEMENTS = [
 
 function ReadTheScreen() {
   return (
-    <section id="read" className="bg-ink pb-20 pt-28 text-paper md:py-44">
+    <section id="read" className="bg-ink pb-16 pt-28 text-paper md:pb-28 md:pt-44">
       <div className="mx-auto max-w-7xl px-6 md:px-12">
         <Eyebrow className="text-red-bright">Reading the screen</Eyebrow>
         <Reveal
@@ -1155,27 +1155,38 @@ function Closing() {
       <div className="pointer-events-none absolute inset-0 opacity-30">
         <MediaSphere mode="idle" density={0.6} />
       </div>
-      <div className="relative mx-auto flex max-w-7xl flex-col justify-center px-6 pb-24 pt-28 md:min-h-screen md:px-12 md:py-32">
+      <div className="relative mx-auto flex max-w-7xl flex-col justify-center px-6 pb-16 pt-[4.5rem] md:px-12 md:pb-28 md:pt-28">
         <Eyebrow className="text-red-bright">After the experience</Eyebrow>
         <motion.h2
           style={{ filter }}
           className="mt-8 font-serif text-4xl font-normal leading-[1.3] md:text-7xl"
         >
-          우리는 정보를 잡을 수 있지만,
+          우리는 쥐었을 뿐,
           <br />
-          <span className="text-fact">어떤 정보를 잡을지까지</span> 정할 수는
-          없다.
+          <span className="text-fact">고른 적은 없다.</span>
         </motion.h2>
         <Reveal
           delay={0.1}
           className="mt-12 max-w-xl space-y-4 text-[15px] leading-[1.9] text-paper/60 md:text-base"
         >
           <p>
-            이 작품도 우리가 설계한 하나의 미디어입니다. 이미지를 고르고, 무엇을
-            보여 줄지 규칙을 정한 것도 우리였습니다.
+            당신은 구체를 돌리고 주먹을 쥐어 창 하나를 꺼냈습니다. 하지만 그
+            창은 시스템이 무작위로 고른 것이었습니다.
           </p>
-          <p>전시장을 나선 뒤에도, 지금 손에 쥔 정보는 누가 골랐는지 물어 보세요.</p>
+          <p>
+            이 작품 역시 우리가 설계한 하나의 미디어입니다. 무엇을 보여 줄지
+            정한 것도 우리였습니다.
+          </p>
+          <p className="text-paper/85">
+            전시장을 나서면 다시 수많은 창이 당신 앞을 돕니다. 무언가를 손에
+            쥐게 된다면 한 번쯤 물어 보세요.{' '}
+            <span className="text-fact">이건 누가 골라 준 것일까?</span>
+          </p>
         </Reveal>
+        <Reveal
+          delay={0.2}
+          className="mt-14 flex items-center gap-3 font-mono text-[11px] tracking-[0.25em] text-paper/45"
+        ></Reveal>
       </div>
 
       <footer className="relative border-t border-paper/10">
