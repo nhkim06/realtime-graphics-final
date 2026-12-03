@@ -1169,17 +1169,22 @@ function Closing() {
           delay={0.1}
           className="mt-12 max-w-xl space-y-4 text-[15px] leading-[1.9] text-paper/60 md:text-base"
         >
+          {/* PC에서는 문장 단위로 줄을 나눔 (모바일은 자연 줄바꿈) */}
           <p>
-            당신은 구체를 돌리고 주먹을 쥐어 창 하나를 꺼냈습니다. 하지만 그
-            창은 시스템이 무작위로 고른 것이었습니다.
+            당신은 구체를 돌리고 주먹을 쥐어 창 하나를 꺼냈습니다.{' '}
+            <br className="hidden md:inline" />
+            하지만 그 창은 시스템이 무작위로 고른 것이었습니다.
           </p>
           <p>
-            이 작품 역시 우리가 설계한 하나의 미디어입니다. 무엇을 보여 줄지
-            정한 것도 우리였습니다.
+            이 작품 역시 우리가 설계한 하나의 미디어입니다.{' '}
+            <br className="hidden md:inline" />
+            무엇을 보여 줄지 정한 것도 우리였습니다.
           </p>
           <p className="text-paper/85">
-            전시장을 나서면 다시 수많은 창이 당신 앞을 돕니다. 무언가를 손에
-            쥐게 된다면 한 번쯤 물어 보세요.{' '}
+            전시장을 나서면 다시 수많은 창이 당신 앞을 돕니다.{' '}
+            <br className="hidden md:inline" />
+            무언가를 손에 쥐게 된다면 한 번쯤 물어 보세요.
+            <br />
             <span className="text-fact">이건 누가 골라 준 것일까?</span>
           </p>
         </Reveal>
